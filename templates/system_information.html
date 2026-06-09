@@ -1,0 +1,123 @@
+{% extends "header.html" %} {% block title %}System Information{% endblock %} {%
+block content %}
+
+<main class="max-w-6xl mx-auto px-6 py-14">
+  <section class="mb-10 text-center space-y-3">
+    <p
+      class="text-xs uppercase tracking-[0.35em] text-secondary font-label-bold"
+    >
+      Admin
+    </p>
+    <h1 class="font-headline-xl text-primary">System Information</h1>
+    <p class="text-on-surface-variant max-w-3xl mx-auto">
+      Monitor the FastAPI model service, database connectivity, and deployed
+      model metadata from one place.
+    </p>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <article
+      class="glass-card rounded-3xl border border-outline-variant/40 p-6 shadow-xl space-y-4"
+    >
+      <h2 class="font-headline-md text-primary">Machine Learning Status</h2>
+      {% if model_error %}
+      <p class="text-red-700 bg-red-50 border border-red-200 rounded-2xl p-4">
+        {{ model_error }}
+      </p>
+      {% else %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            Model File Path
+          </p>
+          <p class="mt-2 text-primary font-semibold break-all">
+            {{ model_info.artifact_path if model_info else 'Unavailable' }}
+          </p>
+        </div>
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            Model Version
+          </p>
+          <p class="mt-2 text-primary font-semibold">
+            {{ model_info.model_version if model_info else 'Unavailable' }}
+          </p>
+        </div>
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            Model Accuracy
+          </p>
+          <p class="mt-2 text-primary font-semibold">
+            {% if model_info and model_info.validation_accuracy is not none %}
+            {{ '%.1f'|format(model_info.validation_accuracy * 100) }}% {% else
+            %} Unavailable {% endif %}
+          </p>
+        </div>
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            Training Date
+          </p>
+          <p class="mt-2 text-primary font-semibold">
+            {{ model_info.training_date if model_info else 'Unavailable' }}
+          </p>
+        </div>
+      </div>
+      {% endif %}
+    </article>
+
+    <article
+      class="glass-card rounded-3xl border border-outline-variant/40 p-6 shadow-xl space-y-4"
+    >
+      <h2 class="font-headline-md text-primary">Service Endpoints</h2>
+      <div class="space-y-3 text-sm">
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            FastAPI Base URL
+          </p>
+          <p class="mt-2 text-primary font-semibold break-all">
+            {{ fastapi_base_url }}
+          </p>
+        </div>
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            Prediction Endpoint
+          </p>
+          <p class="mt-2 text-primary font-semibold break-all">
+            {{ fastapi_base_url.rstrip('/') }}/predict
+          </p>
+        </div>
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            History Endpoint
+          </p>
+          <p class="mt-2 text-primary font-semibold break-all">
+            {{ fastapi_base_url.rstrip('/') }}/history/{user_id}
+          </p>
+        </div>
+        <div
+          class="rounded-2xl bg-surface-container-low p-4 border border-outline-variant/20"
+        >
+          <p class="uppercase text-xs text-on-surface-variant tracking-widest">
+            Database Connection Status
+          </p>
+          <p class="mt-2 text-primary font-semibold">{{ db_status }}</p>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+{% endblock %}

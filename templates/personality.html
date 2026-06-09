@@ -1,310 +1,662 @@
-{% extends "header.html" %}
-{% block title %}Personalities{% endblock %}
-{% block content %}
+{% extends "header.html" %} {% block title %}Personalities{% endblock %} {%
+block content %}
 
-  
-    <main class="max-w-7xl mx-auto px-6 py-stack-lg">
-        <!-- Hero Section -->
-        <header class="text-center mb-stack-lg max-w-3xl mx-auto">
-            <h1 class="font-headline-xl text-headline-xl text-primary mb-stack-sm">The 16 Personalities</h1>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">Explore each unique psychological framework to
-                better understand yourself and the people around you.</p>
-        </header>
-        <!-- Category: Analysts -->
-        <section class="mb-stack-lg">
-            <div class="flex items-center gap-4 mb-stack-md">
-                <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
-                    <span class="material-symbols-outlined text-on-primary-container"
-                        data-icon="psychology">psychology</span>
-                </div>
-                <div>
-                    <h2 class="font-headline-lg text-headline-lg text-primary">Analysts</h2>
-                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Rational,
-                        impartial, and intellectual</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-                <!-- INTJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="architecture">architecture</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Architect</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">INTJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Imaginative and
-                        strategic thinkers, with a plan for everything.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- INTP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="science">science</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Logician</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">INTP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Innovative
-                        inventors with an unquenchable thirst for knowledge.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ENTJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="bolt">bolt</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Commander</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ENTJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Bold, imaginative
-                        and strong-willed leaders, always finding a way.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ENTP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="forum">forum</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Debater</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ENTP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Smart and curious
-                        thinkers who cannot resist an intellectual challenge.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-            </div>
-        </section>
-        <!-- Category: Diplomats -->
-        <section class="mb-stack-lg">
-            <div class="flex items-center gap-4 mb-stack-md">
-                <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center">
-                    <span class="material-symbols-outlined text-primary" data-icon="favorite">favorite</span>
-                </div>
-                <div>
-                    <h2 class="font-headline-lg text-headline-lg text-primary">Diplomats</h2>
-                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Empathetic,
-                        cooperative, and creative</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-                <!-- INFJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="auto_awesome">auto_awesome</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Advocate</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">INFJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Quiet and
-                        mystical, yet very inspiring and tireless idealists.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- INFP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="palette">palette</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Mediator</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">INFP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Poetic, kind and
-                        altruistic people, always eager to help a good cause.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ENFJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="groups">groups</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Protagonist</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ENFJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Charismatic and
-                        inspiring leaders, able to mesmerize their listeners.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ENFP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="mood">mood</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Campaigner</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ENFP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Enthusiastic,
-                        creative and sociable free spirits, who can always find a reason to smile.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-            </div>
-        </section>
-        <!-- Category: Sentinels -->
-        <section class="mb-stack-lg">
-            <div class="flex items-center gap-4 mb-stack-md">
-                <div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
-                </div>
-                <div>
-                    <h2 class="font-headline-lg text-headline-lg text-primary">Sentinels</h2>
-                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Practical,
-                        orderly, and reliable</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-                <!-- ISTJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="fact_check">fact_check</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Logistician</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ISTJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Practical and
-                        fact-minded individuals, whose reliability cannot be doubted.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ISFJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="health_and_safety">health_and_safety</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Defender</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ISFJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Very dedicated
-                        and warm protectors, always ready to defend their loved ones.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ESTJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="account_balance">account_balance</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Executive</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ESTJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Excellent
-                        administrators, unsurpassed at managing things or people.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ESFJ -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="volunteer_activism">volunteer_activism</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Consul</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ESFJ</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Extraordinarily
-                        caring, social and popular people, always eager to help.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-            </div>
-        </section>
-        <!-- Category: Explorers -->
-        <section class="mb-stack-lg">
-            <div class="flex items-center gap-4 mb-stack-md">
-                <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center">
-                    <span class="material-symbols-outlined text-secondary" data-icon="explore">explore</span>
-                </div>
-                <div>
-                    <h2 class="font-headline-lg text-headline-lg text-primary">Explorers</h2>
-                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">
-                        Spontaneous, ingenious, and flexible</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-                <!-- ISTP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="handyman">handyman</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Virtuoso</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ISTP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Bold and
-                        practical experimenters, masters of all kinds of tools.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ISFP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="brush">brush</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Adventurer</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ISFP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Flexible and
-                        charming artists, always ready to explore and experience something new.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ESTP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="rocket_launch">rocket_launch</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Entrepreneur</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ESTP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Smart, energetic
-                        and very perceptive people, who truly enjoy living on the edge.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-                <!-- ESFP -->
-                <div
-                    class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
-                    <div class="mb-stack-sm">
-                        <span class="material-symbols-outlined text-secondary text-4xl"
-                            data-icon="celebration">celebration</span>
-                    </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Entertainer</h3>
-                    <p class="font-label-bold text-label-bold text-secondary mb-unit">ESFP</p>
-                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow">Spontaneous,
-                        energetic and enthusiastic people – life is never boring around them.</p>
-                    <a class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
-                        href="#">Learn More <span class="material-symbols-outlined text-sm"
-                            data-icon="arrow_forward">arrow_forward</span></a>
-                </div>
-            </div>
-        </section>
-    </main>
+<main class="max-w-7xl mx-auto px-6 py-stack-lg">
+  <!-- Hero Section -->
+  <header class="text-center mb-stack-lg max-w-3xl mx-auto">
+    <h1 class="font-headline-xl text-headline-xl text-primary mb-stack-sm">
+      បុគ្គលិកលក្ខណៈទាំង ១៦
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant">
+      ស្វែងយល់ពីទម្រង់ចិត្តវិទ្យាដ៏ប្លែកនីមួយៗ ដើម្បីយល់កាន់តែច្បាស់ពីខ្លួនអ្នក
+      និងមនុស្សជុំវិញខ្លួន។
+    </p>
+  </header>
+  <!-- Category: Analysts -->
+  <section class="mb-stack-lg">
+    <div class="flex items-center gap-4 mb-stack-md">
+      <div
+        class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center"
+      >
+        <span
+          class="material-symbols-outlined text-on-primary-container"
+          data-icon="psychology"
+          >psychology</span
+        >
+      </div>
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary">
+          ក្រុមអ្នកវិភាគ
+        </h2>
+        <p
+          class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest"
+        >
+          មានហេតុផល មិនលម្អៀង និងពោរពេញដោយបញ្ញា
+        </p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <!-- INTJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="architecture"
+            >architecture</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នករៀបចំផែនការ
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          INTJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នកគិតដែលពោរពេញដោយការស្រមៃ និងយុទ្ធសាស្ត្រ
+          ព្រមទាំងមានផែនការច្បាស់លាស់សម្រាប់គ្រប់រឿង។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- INTP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="science"
+            >science</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកតក្កវិជ្ជា
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          INTP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នកបង្កើតថ្មីប្រកបដោយភាពច្នៃប្រឌិត
+          និងមានការស្រេកឃ្លានចំណេះដឹងមិនចេះរីងស្ងួត។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ENTJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="bolt"
+            >bolt</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកបញ្ជាការ
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ENTJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          មេដឹកនាំដែលក្លាហាន មានការស្រមៃខ្ពស់ និងមានឆន្ទៈមោះមុត
+          តែងតែរកឃើញផ្លូវឆ្ពោះទៅរកជោគជ័យ។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ENTP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="forum"
+            >forum</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកដេញដោល
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ENTP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នកគិតដែលឆ្លាតវៃ និងមានចរិតចង់ដឹងចង់ឃើញ
+          ដែលមិនអាចរំលងការប្រកួតប្រជែងផ្នែកគំនិតបញ្ញាបានឡើយ។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+    </div>
+  </section>
+  <!-- Category: Diplomats -->
+  <section class="mb-stack-lg">
+    <div class="flex items-center gap-4 mb-stack-md">
+      <div
+        class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center"
+      >
+        <span
+          class="material-symbols-outlined text-primary"
+          data-icon="favorite"
+          >favorite</span
+        >
+      </div>
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary">
+          ក្រុមអ្នកការទូត
+        </h2>
+        <p
+          class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest"
+        >
+          មានចិត្តអាណិតអាសូរ ចូលចិត្តសហការ និងមានគំនិតច្នៃប្រឌិត
+        </p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <!-- INFJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="auto_awesome"
+            >auto_awesome</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកតស៊ូមតិ
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          INFJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នកនិយមមនោគមវិជ្ជាដ៏ស្ងប់ស្ងាត់ បែបអាថ៌កំបាំង
+          ប៉ុន្តែពោរពេញដោយការបំផុសគំនិត និងមិនចេះនឿយហត់។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- INFP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="palette"
+            >palette</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកសម្របសម្រួល
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          INFP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          មនុស្សដែលមានចិត្តរាបសារ ទន់ភ្លន់ និងគិតពីប្រយោជន៍រួម
+          តែងតែចង់ជួយដល់កិច្ចការល្អៗក្នុងសង្គម។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ENFJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="groups"
+            >groups</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">តួឯក</h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ENFJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          មេដឹកនាំដែលមានមន្តស្នេហ៍ និងមានសមត្ថភាពបំផុសគំនិត
+          ដែលអាចទាក់ទាញចិត្តអ្នកស្តាប់បានយ៉ាងអស្ចារ្យ។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ENFP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="mood"
+            >mood</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកយុទ្ធនាការ
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ENFP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នកដែលមានសេរីភាពក្នុងចិត្ត ស្វាហាប់ គិតច្នៃប្រឌិត និងចូលចិត្តសង្គម
+          ដែលតែងតែអាចស្វែងរកហេតុផលដើម្បីញញឹម។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+    </div>
+  </section>
+  <!-- Category: Sentinels -->
+  <section class="mb-stack-lg">
+    <div class="flex items-center gap-4 mb-stack-md">
+      <div
+        class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center"
+      >
+        <span
+          class="material-symbols-outlined text-primary"
+          data-icon="verified_user"
+          >verified_user</span
+        >
+      </div>
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary">
+          ក្រុមអ្នកការពារ
+        </h2>
+        <p
+          class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest"
+        >
+          អនុវត្តជាក់ស្តែង មានសណ្តាប់ធ្នាប់ និងគួរឱ្យទុកចិត្ត
+        </p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <!-- ISTJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="fact_check"
+            >fact_check</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នករៀបចំកិច្ចការ
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ISTJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          បុគ្គលដែលនិយមការអនុវត្តជាក់ស្តែង និងផ្តោតលើការពិត
+          ដែលភាពហ្មត់ចត់និងគួរឱ្យទុកចិត្តរបស់ពួកគេមិនអាចខ្វះបាន។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ISFJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="health_and_safety"
+            >health_and_safety</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកការពារ
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ISFJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នកការពារដ៏កក់ក្តៅ និងមានការប្តេជ្ញាចិត្តខ្ពស់
+          តែងតែត្រៀមខ្លួនជាស្រេចដើម្បីការពារមនុស្សជាទីស្រឡាញ់របស់ពួកគេ។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ESTJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="account_balance"
+            >account_balance</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកគ្រប់គ្រង
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ESTJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នករៀបចំចាត់ចែងដ៏ឆ្នើម ជំនាញបំផុតក្នុងការគ្រប់គ្រងការងារ
+          ឬដឹកនាំមនុស្ស។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ESFJ -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="volunteer_activism"
+            >volunteer_activism</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកពិគ្រោះយោបល់
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ESFJ
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          មនុស្សដែលយកចិត្តទុកដាក់ខ្ពស់ ចូលចិត្តសង្គម និងមានប្រជាប្រិយភាព
+          តែងតែរីករាយក្នុងការជួយអ្នកដទៃ។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+    </div>
+  </section>
+  <!-- Category: Explorers -->
+  <section class="mb-stack-lg">
+    <div class="flex items-center gap-4 mb-stack-md">
+      <div
+        class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center"
+      >
+        <span
+          class="material-symbols-outlined text-secondary"
+          data-icon="explore"
+          >explore</span
+        >
+      </div>
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary">
+          ក្រុមអ្នករុករក
+        </h2>
+        <p
+          class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest"
+        >
+          ធ្វើរឿងភ្លាមៗ មានភាពប៉ិនប្រសប់ និងបត់បែនបានខ្ពស់
+        </p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <!-- ISTP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="handyman"
+            >handyman</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកជំនាញ
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ISTP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          អ្នកពិសោធន៍ដ៏ក្លាហាន និងហ្មត់ចត់លើការងារជាក់ស្តែង
+          ជាអ្នកជំនាញខាងប្រើប្រាស់ឧបករណ៍គ្រប់ប្រភេទ។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ISFP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="brush"
+            >brush</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកផ្សងព្រេង
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ISFP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          សិល្បករដែលមានភាពបត់បែន និងមានមន្តស្នេហ៍
+          តែងតែត្រៀមខ្លួនរួចជាស្រេចដើម្បីរុករក និងបទពិសោធន៍អ្វីដែលថ្មី។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ESTP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="rocket_launch"
+            >rocket_launch</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          សហគ្រិន
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ESTP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          មនុស្សដែលឆ្លាតវៃ ស្វាហាប់ និងមានការយល់ដឹងរហ័ស
+          ដែលចូលចិត្តរស់នៅក្នុងជីវិតដែលពោរពេញដោយភាពប្រឈម។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+      <!-- ESFP -->
+      <div
+        class="glass-card border border-outline-variant p-stack-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+      >
+        <div class="mb-stack-sm">
+          <span
+            class="material-symbols-outlined text-secondary text-4xl"
+            data-icon="celebration"
+            >celebration</span
+          >
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">
+          អ្នកកំដររោង
+        </h3>
+        <p class="font-label-bold text-label-bold text-secondary mb-unit">
+          ESFP
+        </p>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-stack-sm flex-grow"
+        >
+          មនុស្សដែលធ្វើអ្វីៗតាមអារម្មណ៍ ស្វាហាប់ និងពោរពេញដោយភាពរំភើប —
+          ជីវិតមិនដែលស្ងប់ស្ងាត់ឡើយនៅពេលមានពួកគេនៅក្បែរ។
+        </p>
+        <a
+          class="text-primary font-label-bold flex items-center gap-1 hover:gap-2 transition-all"
+          href="#"
+          >ស្វែងយល់បន្ថែម
+          <span
+            class="material-symbols-outlined text-sm"
+            data-icon="arrow_forward"
+            >arrow_forward</span
+          ></a
+        >
+      </div>
+    </div>
+  </section>
+</main>
 {% endblock %}

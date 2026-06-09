@@ -1,0 +1,96 @@
+{% extends "header.html" %} {% block title %}History Details{% endblock %} {%
+block content %}
+
+<main class="max-w-5xl mx-auto px-6 py-14">
+  <section
+    class="glass-card rounded-3xl border border-outline-variant/40 p-8 shadow-xl space-y-8"
+  >
+    <div class="text-center space-y-3">
+      <p
+        class="text-xs uppercase tracking-[0.35em] text-secondary font-label-bold"
+      >
+       មើលលម្អិត
+      </p>
+      <h1 class="font-headline-xl text-primary">
+        MBTI {{ entry.predicted_mbti }}
+      </h1>
+      <p class="text-on-surface-variant">
+        Tested on {{ entry.created_at.strftime('%Y-%m-%d at %H:%M:%S') }} using
+        model {{ entry.model_version }}.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-primary text-white p-6">
+        <p class="text-xs uppercase tracking-widest opacity-80">MBTI Type</p>
+        <div class="text-4xl font-headline-xl tracking-[0.25em] mt-2">
+          {{ entry.predicted_mbti }}
+        </div>
+      </div>
+      <div
+        class="rounded-2xl bg-surface-container-low p-6 border border-outline-variant/30"
+      >
+        <p class="text-xs uppercase tracking-widest text-on-surface-variant">
+          Confidence
+        </p>
+        <div class="text-3xl font-headline-lg text-primary mt-2">
+          {{ '%.0f'|format(entry.confidence_score * 100) }}%
+        </div>
+      </div>
+      <div
+        class="rounded-2xl bg-surface-container-low p-6 border border-outline-variant/30"
+      >
+        <p class="text-xs uppercase tracking-widest text-on-surface-variant">
+          Model Version
+        </p>
+        <div class="text-2xl font-headline-md text-primary mt-2">
+          {{ entry.model_version }}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-outline-variant/30 p-6 bg-white/80">
+        <h2 class="font-headline-md text-primary mb-4">
+          Top 3 Alternative Predictions
+        </h2>
+        <div class="space-y-3">
+          {% for item in top_3 %}
+          <div
+            class="flex items-center justify-between rounded-xl bg-surface-container-low px-4 py-3"
+          >
+            <span class="font-semibold text-primary">{{ item.mbti }}</span>
+            <span class="text-on-surface-variant"
+              >{{ '%.0f'|format(item.confidence * 100) }}%</span
+            >
+          </div>
+          {% else %}
+          <p class="text-on-surface-variant">
+            No alternative scores were stored for this test.
+          </p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-outline-variant/30 p-6 bg-white/80">
+        <h2 class="font-headline-md text-primary mb-4">
+          Probability Breakdown
+        </h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {% for mbti, score in probabilities.items() %}
+          <div
+            class="rounded-xl bg-surface-container-low px-3 py-2 text-center border border-outline-variant/20"
+          >
+            <div class="text-xs text-on-surface-variant">{{ mbti }}</div>
+            <div class="text-sm font-semibold text-primary">
+              {{ '%.0f'|format(score * 100) }}%
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% endblock %}

@@ -1,90 +1,74 @@
+import logging
 import os
-from pathlib import Path
+
+from dotenv import load_dotenv
 from flask import Flask
-from dbs.connection import db
-from view import views
-from urllib.parse import quote_plus
 
-# Import all models
-from models.user import User
-from models.submit import Submit
-from models.questions import Question
-from models.answers import Answer
-from models.result import Result
-from models.personality_info import PersonalityInfo
+load_dotenv()
 
-# Import controllers
-from controller.auth_controller import auth
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s  %(levelname)-8s  %(name)s  %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 
-def load_env_file(env_path: str = '.env') -> None:
-    path = Path(__file__).resolve().with_name(env_path)
-    if not path.exists():
-        return
-
-    for encoding in ('utf-8-sig', 'utf-16', 'utf-16-le', 'utf-16-be'):
-        try:
-            content = path.read_text(encoding=encoding)
-            break
-        except UnicodeError:
-            continue
-    else:
-        content = path.read_text(encoding='utf-8', errors='ignore')
-
-    for raw_line in content.splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith('#'):
-            continue
-        if line.startswith('export '):
-            line = line[7:].strip()
-        if '=' not in line:
-            continue
-
-        key, value = line.split('=', 1)
-        key = key.strip()
-        value = value.strip().strip('"').strip("'")
-        if key and key not in os.environ:
-            os.environ[key] = value
-
-
-load_env_file()
-
-def create_app():
+def create_app() -> Flask:
     app = Flask(__name__)
 
-    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev')
+    # ── Secret key ──
+    app.secret_key = os.getenv("FLASK_SECRET_KEY", "change-me-in-production")
 
-    db_user = os.getenv('DB_USER', 'root')
-    db_password = quote_plus(os.getenv('DB_PASSWORD', ''))
-    db_host = os.getenv('DB_HOST', 'localhost')
-    db_port = os.getenv('DB_PORT', '3306')
-    db_name = os.getenv('DB_NAME', 'mbti')
+    # ── Database ──
+    db_user = os.getenv("DB_USER", "root")
+    db_pass = os.getenv("DB_PASSWORD", "")
+    db_host = os.getenv("DB_HOST", "localhost")
+    db_port = os.getenv("DB_PORT", "3306")
+    db_name = os.getenv("DB_NAME", "mbti")
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = (
-    f"mysql+pymysql://{db_user}:{db_password}"
-    f"@{db_host}:{db_port}/{db_name}"
+    from urllib.parse import quote_plus
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        f"mysql+pymysql://{db_user}:{quote_plus(db_pass)}@{db_host}:{db_port}/{db_name}"
     )
-    
-    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-    # Initialize database
+    # ── Init extensions ──
+    from dbs.connection import db
     db.init_app(app)
-   
 
-    # Register routes
-    app.register_blueprint(views, url_prefix='/')
-    app.register_blueprint(auth, url_prefix='/')
+    # ── Register blueprints ──
+    from controller.auth_controller import auth
+    from view import views
 
-    # Create database tables only when explicitly requested.
-    if os.getenv('CREATE_TABLES_ON_STARTUP', 'false').lower() == 'true':
-        with app.app_context():
+    app.register_blueprint(auth)
+    app.register_blueprint(views)
+
+    # ── Contact controller also uses the views blueprint name; skip re-register ──
+    # controller/contact_controller.py defines another `views` blueprint — we
+    # use view.py's version which already has the /submit route.
+
+    # ── Auto-create tables ──
+    with app.app_context():
+        # Import all models so SQLAlchemy knows about them
+        import models.answers          # noqa: F401
+        import models.personality_info # noqa: F401
+        import models.questions        # noqa: F401
+        import models.result           # noqa: F401
+        import models.submit           # noqa: F401
+        import models.user             # noqa: F401
+        import models.user_test_history # noqa: F401
+
+        try:
             db.create_all()
+            logger.info("Database tables verified / created.")
+        except Exception as exc:
+            logger.error("db.create_all() failed: %s", exc)
 
     return app
 
 
-# Run App
 app = create_app()
 
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    port = int(os.getenv("FLASK_PORT", 5000))
+    app.run(debug=os.getenv("FLASK_DEBUG", "true").lower() == "true", port=port)

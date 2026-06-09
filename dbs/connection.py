@@ -1,41 +1,26 @@
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
 
-
+# Single shared db instance — imported everywhere via `from dbs.connection import db`
 db = SQLAlchemy()
 
-
-DB_HOST = "localhost"      
-DB_NAME = "mbti"  
-DB_USER = "root"           
-DB_PASS = ""               
-DB_PORT = 3306           
-
-# MySQL connection URL
-DB_URL = f"mysql+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-
-# Create engine
-engine = create_engine(
-    DB_URL,
-    echo=True 
-)
-
-# Session setup
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine
-)
-
-# Base model
-Base = declarative_base()
-
-
-# Dependency for FastAPI / Flask session
 def get_db():
-    db = SessionLocal()
+    """Yield a raw SQLAlchemy session (used by FastAPI; Flask uses db.session directly)."""
+    from sqlalchemy.orm import sessionmaker
+    from sqlalchemy import create_engine
+    import os
+    from urllib.parse import quote_plus
+
+    db_user = os.getenv("DB_USER", "root")
+    db_pass = os.getenv("DB_PASSWORD", "")
+    db_host = os.getenv("DB_HOST", "localhost")
+    db_port = os.getenv("DB_PORT", "3306")
+    db_name = os.getenv("DB_NAME", "mbti")
+
+    url = f"mysql+pymysql://{db_user}:{quote_plus(db_pass)}@{db_host}:{db_port}/{db_name}"
+    engine = create_engine(url, pool_pre_ping=True)
+    Session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    session = Session()
     try:
-        yield db
+        yield session
     finally:
-        db.close()
+        session.close()

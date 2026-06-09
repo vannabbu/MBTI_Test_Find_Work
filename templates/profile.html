@@ -1,0 +1,98 @@
+{% extends "header.html" %} {% block title %}My MBTI History{% endblock %} {%
+block content %}
+
+<main class="max-w-6xl mx-auto px-6 py-14">
+  <section class="mb-10 text-center space-y-3">
+    <h1 class="font-headline-xl text-primary">ប្រវត្តិ MBTI របស់ខ្ញុំ</h1>
+    <p class="text-on-surface-variant max-w-2xl mx-auto">
+      ពិនិត្យមើលលទ្ធផលតេស្ត MBTI មុនៗរបស់អ្នក កម្រិតទំនុកចិត្ត
+      និងជំនាន់របស់ម៉ូដែល (Model versions)
+      ដោយរៀបចំតាមលំដាប់ពីថ្មីបំផុតទៅចាស់បំផុត។
+    </p>
+  </section>
+
+  <section
+    class="glass-card rounded-3xl border border-outline-variant/40 shadow-xl overflow-hidden"
+  >
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-outline-variant/40">
+        <thead class="bg-surface-container-low">
+          <tr
+            class="text-left text-xs uppercase tracking-widest text-on-surface-variant"
+          >
+            <th class="px-6 py-4">Test Date</th>
+            <th class="px-6 py-4">Test Time</th>
+            <th class="px-6 py-4">Result</th>
+            <th class="px-6 py-4">Confidence</th>
+            <th class="px-6 py-4">Model</th>
+            <th class="px-6 py-4"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/20 bg-white/80">
+          {% for item in history_page.items %}
+          <tr class="hover:bg-surface-container-low/70 transition-colors">
+            <td class="px-6 py-4 text-sm text-on-surface-variant">
+              {{ item.created_at.strftime('%Y-%m-%d') }}
+            </td>
+            <td class="px-6 py-4 text-sm text-on-surface-variant">
+              {{ item.created_at.strftime('%H:%M:%S') }}
+            </td>
+            <td class="px-6 py-4 text-base font-semibold text-primary">
+              {{ item.predicted_mbti }}
+            </td>
+            <td class="px-6 py-4 text-sm text-on-surface-variant">
+              {{ '%.0f'|format(item.confidence_score * 100) }}%
+            </td>
+            <td class="px-6 py-4 text-sm text-on-surface-variant">
+              {{ item.model_version }}
+            </td>
+            <td class="px-6 py-4 text-right">
+              <a
+                href="{{ url_for('views.profile_history_detail', history_id=item.id) }}"
+                class="inline-flex items-center px-4 py-2 rounded-full border border-primary text-primary text-sm font-label-bold hover:bg-primary hover:text-white transition-colors"
+                >មើលលម្អិត</a
+              >
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td
+              colspan="6"
+              class="px-6 py-12 text-center text-on-surface-variant"
+            >
+              No MBTI tests have been saved yet.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if history_page.pages > 1 %}
+    <div
+      class="flex items-center justify-between gap-4 px-6 py-4 border-t border-outline-variant/30 bg-surface-container-low"
+    >
+      <div class="text-sm text-on-surface-variant">
+        Page {{ history_page.page }} of {{ history_page.pages }}
+      </div>
+      <div class="flex items-center gap-3">
+        {% if history_page.has_prev %}
+        <a
+          href="{{ url_for('views.profile', page=history_page.prev_num) }}"
+          class="px-4 py-2 rounded-full border border-outline-variant text-sm font-label-bold text-primary hover:bg-primary hover:text-white transition-colors"
+          >Previous</a
+        >
+        {% endif %} {% if history_page.has_next %}
+        <a
+          href="{{ url_for('views.profile', page=history_page.next_num) }}"
+          class="px-4 py-2 rounded-full border border-outline-variant text-sm font-label-bold text-primary hover:bg-primary hover:text-white transition-colors"
+          >Next</a
+        >
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</main>
+
+{% endblock %}

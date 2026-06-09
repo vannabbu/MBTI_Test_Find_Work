@@ -2,26 +2,39 @@
 content %}
 
 <main class="max-w-4xl mx-auto px-4 py-12">
+  {% set start_question = resume_question|default(1)|int %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="mb-8 space-y-3">
+      {% for category, message in messages %}
+      <div class="rounded-2xl border px-5 py-4 text-sm shadow-sm
+        {% if category == 'danger' %}border-red-200 bg-red-50 text-red-800
+        {% elif category == 'warning' %}border-amber-200 bg-amber-50 text-amber-900
+        {% else %}border-emerald-200 bg-emerald-50 text-emerald-900{% endif %}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
   <form id="mbtiForm" action="{{ url_for('views.test') }}" method="POST">
     {% for q in questions %}
+    {% set qidx = loop.index %}
     <div
       class="question-container space-y-gutter"
-      id="q-container-{{ loop.index }}"
-      style="display: {% if loop.first %}block{% else %}none{% endif %};"
+      id="q-container-{{ qidx }}"
+      style="display: {% if qidx == start_question %}block{% else %}none{% endif %};"
     >
       <!-- Progress Header -->
       <div class="mb-stack-lg text-center">
-        <span
-          class="font-label-bold text-secondary uppercase tracking-widest mb-2 block"
-        >
-          Question {{ loop.index }} of {{ questions|length }}
+        <span class="font-label-bold text-secondary uppercase tracking-widest mb-2 block">
+          សំណួរ {{ qidx }} នៃ {{ questions|length }}
         </span>
-        <div
-          class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden mb-4"
-        >
+        <div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden mb-4">
           <div
             class="bg-secondary h-full transition-all duration-500"
-            style="width: {{ (loop.index / questions|length) * 100 }}%;"
+            style="width: {{ (qidx / questions|length) * 100 }}%;"
           ></div>
         </div>
         <p class="text-on-surface-variant font-body-lg">
@@ -30,26 +43,19 @@ content %}
       </div>
 
       <!-- Question Card -->
-      <section
-        class="glass-card p-gutter rounded-xl border border-outline-variant/30 tinted-shadow bg-white"
-      >
+      <section class="glass-card p-gutter rounded-xl border border-outline-variant/30 tinted-shadow bg-white">
         <h3 class="font-headline-md text-primary mb-stack-md text-center">
           {{ q.text }}
         </h3>
 
-        <div
-          class="flex flex-col md:flex-row items-center justify-between gap-gutter"
-        >
-          <span
-            class="font-label-bold text-on-surface-variant text-xs uppercase"
-            >Disagree</span
-          >
+        <div class="flex flex-col md:flex-row items-center justify-between gap-gutter">
+          <span class="font-label-bold text-on-surface-variant text-xs uppercase">មិនយល់ព្រម</span>
 
           <div class="flex items-center justify-between w-full max-w-lg gap-4">
-            {% set qidx = loop.index %} {% for score in range(1, 6) %}
-            <label
-              class="relative flex flex-col items-center cursor-pointer group"
-            >
+            {% for score in range(1, 6) %}
+            <label class="relative flex flex-col items-center cursor-pointer group">
+              {# FIX: was ="score|string" — invalid Python comparison in Jinja2.
+                 Correct syntax: == operator with Jinja2 int/string coercion. #}
               <input
                 class="sr-only radio-input"
                 name="q{{ q.id }}"
@@ -58,23 +64,23 @@ content %}
                 required
                 data-qidx="{{ qidx }}"
                 onchange="handleRadioChange(this)"
+                {% if saved_answers and saved_answers.get(q.id|string) == score %}checked{% endif %}
               />
-              <!-- FIX: use JS-driven selected class instead of peer-checked -->
-              <div
-                class="radio-circle {% if score == 1 or score == 5 %}w-12 h-12{% elif score == 2 or score == 4 %}w-10 h-10{% else %}w-8 h-8{% endif %} rounded-full border-2 border-outline-variant bg-white shadow-sm transition-all duration-200 transform group-hover:scale-110 flex items-center justify-center"
-              >
-                <div
-                  class="radio-dot w-3/4 h-3/4 rounded-full transition-all duration-150 scale-0 bg-gradient-to-b from-emerald-500 to-emerald-600 shadow-md"
-                ></div>
+              <div class="radio-circle
+                {% if score == 1 or score == 5 %}w-12 h-12
+                {% elif score == 2 or score == 4 %}w-10 h-10
+                {% else %}w-8 h-8{% endif %}
+                rounded-full border-2 border-outline-variant bg-white shadow-sm
+                transition-all duration-200 transform group-hover:scale-110
+                flex items-center justify-center">
+                <div class="radio-dot w-3/4 h-3/4 rounded-full transition-all duration-150
+                  scale-0 bg-gradient-to-b from-emerald-500 to-emerald-600 shadow-md"></div>
               </div>
             </label>
             {% endfor %}
           </div>
 
-          <span
-            class="font-label-bold text-on-surface-variant text-xs uppercase"
-            >Agree</span
-          >
+          <span class="font-label-bold text-on-surface-variant text-xs uppercase">យល់ព្រម</span>
         </div>
       </section>
 
@@ -83,27 +89,30 @@ content %}
         {% if not loop.first %}
         <button
           type="button"
-          onclick="prevStep({{ loop.index }})"
+          onclick="prevStep({{ qidx }})"
           class="bg-surface-container text-primary font-label-bold px-8 py-4 rounded-full border border-outline-variant"
         >
-          Back
+          ត្រឡប់ក្រោយ
         </button>
-        {% endif %} {% if not loop.last %}
+        {% endif %}
+
+        {% if not loop.last %}
         <button
           type="button"
-          id="next-btn-{{ loop.index }}"
-          onclick="nextStep({{ loop.index }})"
-          disabled
+          id="next-btn-{{ qidx }}"
+          onclick="nextStep({{ qidx }})"
+          {% if not (saved_answers and saved_answers.get(q.id|string)) %}disabled{% endif %}
           class="bg-primary text-on-primary font-label-bold px-12 py-4 rounded-full shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
         >
-          Next Question
+          សំណួរបន្ទាប់
         </button>
         {% else %}
         <button
           type="submit"
+          id="submit-btn"
           class="bg-green-600 text-white font-label-bold px-12 py-4 rounded-full shadow-lg"
         >
-          Submit Results
+          មើលលទ្ធផល
         </button>
         {% endif %}
       </div>
@@ -115,25 +124,18 @@ content %}
 <script>
   function refreshCircles(qidx) {
     const container = document.getElementById(`q-container-${qidx}`);
+    if (!container) return;
     container.querySelectorAll("label").forEach((label) => {
       const input = label.querySelector('input[type="radio"]');
       const circle = label.querySelector(".radio-circle");
       const dot = label.querySelector(".radio-dot");
-      if (input.checked) {
-        circle.classList.add(
-          "border-emerald-500",
-          "bg-emerald-50",
-          "scale-110",
-        );
+      if (input && input.checked) {
+        circle.classList.add("border-emerald-500", "bg-emerald-50", "scale-110");
         circle.classList.remove("border-outline-variant", "bg-white");
         dot.classList.remove("scale-0");
         dot.classList.add("scale-100");
       } else {
-        circle.classList.remove(
-          "border-emerald-500",
-          "bg-emerald-50",
-          "scale-110",
-        );
+        circle.classList.remove("border-emerald-500", "bg-emerald-50", "scale-110");
         circle.classList.add("border-outline-variant", "bg-white");
         dot.classList.add("scale-0");
         dot.classList.remove("scale-100");
@@ -141,27 +143,25 @@ content %}
     });
   }
 
- function handleRadioChange(input) {
+  function handleRadioChange(input) {
     const qidx = parseInt(input.dataset.qidx);
-    const totalQuestions = {{ questions|length }};  
+    const totalQuestions = {{ questions|length }};
     refreshCircles(qidx);
 
- 
     const nextButton = document.getElementById(`next-btn-${qidx}`);
     if (nextButton) nextButton.disabled = false;
 
-    
+    // Auto-advance after short delay
     if (qidx < totalQuestions) {
-        clearTimeout(window._advanceTimer);
-        window._advanceTimer = setTimeout(() => {
-            const container = document.getElementById(`q-container-${qidx}`);
-            if (container && container.style.display !== 'none') {
-                nextStep(qidx);
-            }
-        }, 0);
+      clearTimeout(window._advanceTimer);
+      window._advanceTimer = setTimeout(() => {
+        const container = document.getElementById(`q-container-${qidx}`);
+        if (container && container.style.display !== "none") {
+          nextStep(qidx);
+        }
+      }, 300);
     }
-  
-}
+  }
 
   function nextStep(index) {
     const container = document.getElementById(`q-container-${index}`);
@@ -175,12 +175,11 @@ content %}
     const next = document.getElementById(`q-container-${index + 1}`);
     if (next) {
       next.style.display = "block";
-      // FIX 1: refresh circles on the new question in case user came back to it before
       refreshCircles(index + 1);
       const nextBtn = document.getElementById(`next-btn-${index + 1}`);
       if (nextBtn) {
         const alreadyChecked = Array.from(
-          next.querySelectorAll('input[type="radio"]'),
+          next.querySelectorAll('input[type="radio"]')
         ).some((i) => i.checked);
         nextBtn.disabled = !alreadyChecked;
       }
@@ -197,7 +196,7 @@ content %}
       const prevNextBtn = document.getElementById(`next-btn-${index - 1}`);
       if (prevNextBtn) {
         const alreadyChecked = Array.from(
-          prev.querySelectorAll('input[type="radio"]'),
+          prev.querySelectorAll('input[type="radio"]')
         ).some((i) => i.checked);
         prevNextBtn.disabled = !alreadyChecked;
       }
@@ -206,8 +205,13 @@ content %}
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    // Init first question state
-    refreshCircles(1);
+    const startQuestion = {{ start_question }};
+    // Hide all, show only start question
+    for (let idx = 1; idx <= {{ questions|length }}; idx++) {
+      const c = document.getElementById(`q-container-${idx}`);
+      if (c) c.style.display = idx === startQuestion ? "block" : "none";
+    }
+    refreshCircles(startQuestion);
   });
 </script>
 
